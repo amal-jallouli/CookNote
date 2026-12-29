@@ -1,7 +1,7 @@
 type ThemeName = "light" | "dark"
 
 const lightColors = {
-    primary: "#C2410C",
+    primary: "#1F7A1F",
     text: "#1C1917",
     muted: "#57534E",
     background: "#FAFAF9",
@@ -18,7 +18,7 @@ type ColorName = keyof Colors
 
 // Le type Colors oblige le theme sombre a definir les memes couleurs
 const darkColors: Colors = {
-    primary: "#FB923C",
+    primary: "#74C476",
     text: "#FAFAF9",
     muted: "#A8A29E",
     background: "#1C1917",
