@@ -5,7 +5,7 @@ import { useTheme } from "@/theme/ThemeContext"
 import type { AtomInputProps } from "@/types/atominput.types"
 
 function AtomInput(props: AtomInputProps) {
-    const { hasError = false, multiline = false, ...rest } = props
+    const { hasError = false, hasIcon = false, multiline = false, ...rest } = props
     const { colors } = useTheme()
     const [focused, setFocused] = useState(false)
     const borderColor = hasError ? colors.danger : focused ? colors.primary : colors.border
@@ -20,6 +20,7 @@ function AtomInput(props: AtomInputProps) {
             typography.body,
             styles.input,
             multiline && styles.multiline,
+            hasIcon && styles.withIcon,
             { borderColor, color: colors.text, backgroundColor: colors.card },
         ]}
     />
@@ -36,6 +37,10 @@ const styles = StyleSheet.create({
     multiline: {
         minHeight: 88,
         textAlignVertical: "top",
+    },
+    // Place pour l'icone affichee dans le champ
+    withIcon: {
+        paddingRight: 52,
     },
 })
 

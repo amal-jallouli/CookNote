@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useShallow } from "zustand/react/shallow"
 import AtomButton from "@/components/atoms/AtomButton"
 import AtomText from "@/components/atoms/AtomText"
+import MoleculeAuthLink from "@/components/molecules/MoleculeAuthLink"
 import MoleculeInput from "@/components/molecules/MoleculeInput"
 import AppLayout from "@/components/templates/AppLayout"
 import type { AuthStackScreenProps } from "@/navigation/types"
@@ -95,6 +96,11 @@ function RegisterScreen(props: AuthStackScreenProps<"Register">) {
         />
         <AtomText text={error} color="danger" position="center" />
         <AtomButton text="S'inscrire" onPress={onSubmit} loading={status === "loading"} />
+        <MoleculeAuthLink
+            question="Déjà un compte ?"
+            linkText="Se connecter"
+            onPress={() => navigation.goBack()}
+        />
     </AppLayout>
 }
 

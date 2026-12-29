@@ -13,6 +13,7 @@ type AtomInputProps = Pick<
     | "accessibilityLabel"
 > & {
     hasError?: boolean
+    hasIcon?: boolean
 }
 
 export type {
