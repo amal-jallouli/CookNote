@@ -28,11 +28,14 @@ function MoleculeRecipeCard(props: MoleculeRecipeCardProps) {
         <View style={styles.info}>
             <AtomText text={recipe.title} variant="subtitle" numberOfLines={2} />
             <AtomText
-                text={`${categoryLabels[recipe.category]} · ${recipe.durationMin} min`}
+                text={categoryLabels[recipe.category]}
                 variant="label"
                 color="muted"
             />
-            <AtomBadge text={difficultyLabels[recipe.difficulty]} />
+            <View style={styles.badges}>
+                <AtomBadge text={difficultyLabels[recipe.difficulty]} />
+                <AtomBadge text={`${recipe.durationMin} min`} />
+            </View>
         </View>
     </Pressable>
 }
@@ -53,6 +56,11 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         gap: spacing.xs,
         padding: 12,
+    },
+    badges: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        gap: spacing.sm,
     },
 })
 
