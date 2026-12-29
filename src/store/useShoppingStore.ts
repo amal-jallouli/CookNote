@@ -6,6 +6,7 @@ import { useAuthStore, useCurrentUserId } from "@/store/useAuthStore"
 import type { ShoppingItem } from "@/types/shopping.types"
 import type { ShoppingActions, ShoppingCounter, ShoppingState } from "@/types/shoppingstore.types"
 import { createId } from "@/utils/createId"
+import { mergeShoppingItems } from "@/utils/mergeShoppingItems"
 import { scaleQuantity } from "@/utils/scaleQuantity"
 
 const noItems: ShoppingItem[] = []
@@ -26,7 +27,7 @@ const useShoppingStore = create<ShoppingState & ShoppingActions>()(
 
             return {
                 items: {},
-                addFromRecipe: (recipe, servings) => updateItems((items) => [
+                addFromRecipe: (recipe, servings) => updateItems((items) => mergeShoppingItems([
                     ...items,
                     ...recipe.ingredients.map((ingredient) => ({
                         ...ingredient,
@@ -36,7 +37,7 @@ const useShoppingStore = create<ShoppingState & ShoppingActions>()(
                         recipeTitle: recipe.title,
                         checked: false,
                     })),
-                ]),
+                ])),
                 toggleItem: (id) => updateItems((items) => items.map((item) => (
                     item.id === id ? { ...item, checked: !item.checked } : item
                 ))),
