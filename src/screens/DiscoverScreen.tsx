@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useShallow } from "zustand/react/shallow"
 import AtomButton from "@/components/atoms/AtomButton"
@@ -78,7 +78,11 @@ function DiscoverScreen(props: DiscoverStackScreenProps<"Discover">) {
     const isSearchPending = text !== ""
         && (text !== debouncedText || store.searchRequest.status === "loading")
 
-    const openRecipe = (id: Recipe["id"]) => navigation.navigate("RecipeDetail", { id })
+    // Meme reference a chaque rendu, pour que memo fonctionne sur les cartes
+    const openRecipe = useCallback(
+        (id: Recipe["id"]) => navigation.navigate("RecipeDetail", { id }),
+        [navigation],
+    )
 
     const renderDailyRecipe = () => {
         if (store.dailyRequest.status === "error") {

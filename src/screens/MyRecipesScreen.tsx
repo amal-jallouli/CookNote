@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { Alert, StyleSheet, View } from "react-native"
 import AtomButton from "@/components/atoms/AtomButton"
 import MoleculeChoiceGroup from "@/components/molecules/MoleculeChoiceGroup"
@@ -35,7 +35,11 @@ function MyRecipesScreen(props: MyRecipesStackScreenProps<"MyRecipes">) {
         [allRecipes, favoriteIds],
     )
 
-    const openRecipe = (id: Recipe["id"]) => navigation.navigate("RecipeDetail", { id })
+    // Meme reference a chaque rendu, pour que memo fonctionne sur les cartes
+    const openRecipe = useCallback(
+        (id: Recipe["id"]) => navigation.navigate("RecipeDetail", { id }),
+        [navigation],
+    )
 
     const onDelete = (recipe: Recipe) => {
         Alert.alert("Supprimer la recette", `Voulez-vous supprimer « ${recipe.title} » ?`, [
