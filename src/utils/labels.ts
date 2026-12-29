@@ -9,14 +9,6 @@ const categoryLabels: Record<Category, string> = {
     "petit-dejeuner": "Petit-déjeuner",
 }
 
-const categoryIcons: Record<Category, string> = {
-    entree: "🥗",
-    soupe: "🍲",
-    plat: "🍝",
-    dessert: "🍰",
-    "petit-dejeuner": "🥐",
-}
-
 const difficultyLabels: Record<Difficulty, string> = {
     facile: "Facile",
     moyen: "Moyen",
@@ -24,7 +16,6 @@ const difficultyLabels: Record<Difficulty, string> = {
 }
 
 export {
-    categoryIcons,
     categoryLabels,
     difficultyLabels,
 }
