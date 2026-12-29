@@ -882,5 +882,64 @@
             "Former des creux et y casser les œufs.",
             "Couvrir et cuire jusqu'à ce que les blancs soient pris."
         ]
+    },
+    {
+        "id": "r-022",
+        "title": "Mloukheya",
+        "category": "plat",
+        "difficulty": "difficile",
+        "durationMin": 240,
+        "servings": 6,
+        "image": "mloukheya.jpg",
+        "ingredients": [
+            {
+                "name": "Poudre de mloukheya",
+                "quantity": 100,
+                "unit": "g"
+            },
+            {
+                "name": "Huile d'olive",
+                "quantity": 200,
+                "unit": "ml"
+            },
+            {
+                "name": "Bœuf",
+                "quantity": 800,
+                "unit": "g"
+            },
+            {
+                "name": "Ail",
+                "quantity": 5,
+                "unit": "gousse"
+            },
+            {
+                "name": "Tabel",
+                "quantity": 1,
+                "unit": "c. à soupe"
+            },
+            {
+                "name": "Harissa",
+                "quantity": 1,
+                "unit": "c. à soupe"
+            },
+            {
+                "name": "Laurier",
+                "quantity": 2,
+                "unit": "feuille"
+            },
+            {
+                "name": "Eau",
+                "quantity": 2,
+                "unit": "l"
+            }
+        ],
+        "steps": [
+            "Délayer la poudre de mloukheya dans l'huile d'olive à feu doux, en remuant.",
+            "Ajouter l'eau bouillante petit à petit sans cesser de remuer.",
+            "Laisser mijoter 2 heures à feu très doux, en remuant de temps en temps.",
+            "Frotter la viande avec l'ail écrasé, le tabel, la harissa et du sel.",
+            "Ajouter la viande et le laurier, puis cuire encore 1 h 30.",
+            "Servir quand la sauce est épaisse et que l'huile remonte à la surface."
+        ]
     }
 ]

@@ -24,6 +24,7 @@ const catalogueImages: Record<string, ImageSourcePropType> = {
     "pancakes.jpg": require("../../assets/images/recipes/pancakes.jpg"),
     "pain-perdu.jpg": require("../../assets/images/recipes/pain-perdu.jpg"),
     "shakshuka.jpg": require("../../assets/images/recipes/shakshuka.jpg"),
+    "mloukheya.jpg": require("../../assets/images/recipes/mloukheya.jpg"),
 }
 
 // Image du catalogue, ou photo personnelle (uri file://) copiee dans l'app
