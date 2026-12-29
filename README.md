@@ -17,6 +17,7 @@ Projet **React Native CLI** (sans Expo), en TypeScript strict (`strict` et `noUn
 | Stockage | react-native-mmkv |
 | Hash du mot de passe | react-native-quick-crypto (SHA-256 + sel aléatoire) |
 | Caméra et QR code | react-native-vision-camera 5 + barcode-scanner |
+| Création des QR codes | react-native-qrcode-svg |
 | Galerie | react-native-image-picker |
 | Tests unitaires | Jest |
 | Copie des photos | @react-native-documents/picker (`keepLocalCopy`) |
@@ -104,6 +105,7 @@ Le QR code doit contenir l'identifiant d'une recette, par exemple `cooknote://re
 
 ## Bonus réalisés
 
+- QR code pour partager une recette (bouton « Afficher le QR code » sur la page recette).
 - Fusion des ingrédients identiques dans la liste de courses.
 - Tests unitaires (`scaleQuantity`, validateurs, fusion des ingrédients).
 - Suppression du compte et de ses données.
