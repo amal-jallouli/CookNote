@@ -1,3 +1,4 @@
+import { useMemo } from "react"
 import { StyleSheet, View } from "react-native"
 import AtomButton from "@/components/atoms/AtomButton"
 import OrganismJournalList from "@/components/organisms/OrganismJournalList"
@@ -9,6 +10,11 @@ import { spacing } from "@/theme"
 function JournalScreen(props: JournalStackScreenProps<"Journal">) {
     const { navigation } = props
     const entries = useJournalEntries()
+    // Plus recente en premier. sort modifie le tableau : on trie une copie.
+    const sortedEntries = useMemo(
+        () => [...entries].sort((first, second) => second.date.localeCompare(first.date)),
+        [entries],
+    )
 
     return <AppLayout
         title="Carnet"
@@ -21,7 +27,7 @@ function JournalScreen(props: JournalStackScreenProps<"Journal">) {
         </View>
         <View style={styles.content}>
             <OrganismJournalList
-                entries={entries}
+                entries={sortedEntries}
                 onSelect={(id) => navigation.navigate("JournalEntryDetail", { id })}
             />
         </View>

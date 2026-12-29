@@ -1,3 +1,4 @@
+import { memo } from "react"
 import { Image, Pressable, StyleSheet, View } from "react-native"
 import AtomBadge from "@/components/atoms/AtomBadge"
 import AtomText from "@/components/atoms/AtomText"
@@ -55,4 +56,5 @@ const styles = StyleSheet.create({
     },
 })
 
-export default MoleculeRecipeCard
+// memo : la carte n'est pas redessinee si ses props n'ont pas change
+export default memo(MoleculeRecipeCard)
