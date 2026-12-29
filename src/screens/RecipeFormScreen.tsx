@@ -152,6 +152,11 @@ function RecipeFormScreen(props: MyRecipesStackScreenProps<"RecipeForm">) {
             onCamera={() => navigation.navigate("Camera", { target: "RecipeForm" })}
             onGallery={chooseFromGallery}
         />
+        {!isFormValid(state) && <AtomText
+            text="Corrigez les champs en rouge avant d'enregistrer"
+            color="danger"
+            position="center"
+        />}
         <AtomButton text="Enregistrer" onPress={onSubmit} />
     </AppLayout>
 }
