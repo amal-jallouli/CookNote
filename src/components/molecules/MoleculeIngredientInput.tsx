@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native"
 import AtomIconButton from "@/components/atoms/AtomIconButton"
 import AtomInput from "@/components/atoms/AtomInput"
 import AtomText from "@/components/atoms/AtomText"
+import MoleculeUnitPicker from "@/components/molecules/MoleculeUnitPicker"
 import { spacing } from "@/theme"
 import type { MoleculeIngredientInputProps } from "@/types/moleculeingredientinput.types"
 
@@ -28,13 +29,7 @@ function MoleculeIngredientInput(props: MoleculeIngredientInputProps) {
                 />
             </View>
             <View style={styles.field}>
-                <AtomInput
-                    accessibilityLabel="Unité"
-                    placeholder="Unité (g, ml…)"
-                    autoCapitalize="none"
-                    value={ingredient.unit}
-                    onChangeText={(unit) => onChange({ unit })}
-                />
+                <MoleculeUnitPicker unit={ingredient.unit} onSelect={(unit) => onChange({ unit })} />
             </View>
             <AtomIconButton
                 icon="trash-outline"

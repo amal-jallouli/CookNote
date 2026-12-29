@@ -1,5 +1,6 @@
 import type { Recipe, RecipeInput } from "@/types/recipe.types"
 import type { IngredientField, RecipeFormState, StepField } from "@/types/recipeform.types"
+import { DEFAULT_UNIT } from "@/utils/units"
 import {
     parsePositiveNumber,
     validatePositiveInteger,
@@ -15,7 +16,7 @@ function createKey(): number {
 }
 
 function createIngredientField(): IngredientField {
-    return { key: createKey(), name: "", quantity: "", unit: "", error: "" }
+    return { key: createKey(), name: "", quantity: "", unit: DEFAULT_UNIT, error: "" }
 }
 
 function createStepField(value = ""): StepField {
