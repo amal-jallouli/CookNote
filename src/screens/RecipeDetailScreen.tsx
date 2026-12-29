@@ -4,6 +4,7 @@ import AtomBadge from "@/components/atoms/AtomBadge"
 import AtomButton from "@/components/atoms/AtomButton"
 import AtomIconButton from "@/components/atoms/AtomIconButton"
 import AtomText from "@/components/atoms/AtomText"
+import MoleculeRecipeQr from "@/components/molecules/MoleculeRecipeQr"
 import MoleculeStateMessage from "@/components/molecules/MoleculeStateMessage"
 import MoleculeStepper from "@/components/molecules/MoleculeStepper"
 import AppLayout from "@/components/templates/AppLayout"
@@ -35,6 +36,7 @@ function RecipeDetailScreen(props: RecipeDetailScreenProps) {
     const isFavorite = useIsFavorite(id)
     // null : l'utilisateur n'a pas encore change le nombre de personnes
     const [selectedServings, setSelectedServings] = useState<number | null>(null)
+    const [isQrVisible, setIsQrVisible] = useState(false)
 
     useEffect(() => {
         void loadRecipe(id)
@@ -92,6 +94,12 @@ function RecipeDetailScreen(props: RecipeDetailScreenProps) {
                 text="Ajouter à ma liste de courses"
                 onPress={() => onAddToShopping(recipe, servings)}
             />
+            <AtomButton
+                text={isQrVisible ? "Masquer le QR code" : "Afficher le QR code"}
+                type="secondary"
+                onPress={() => setIsQrVisible(!isQrVisible)}
+            />
+            {isQrVisible && <MoleculeRecipeQr recipeId={recipe.id} />}
             <AtomText text="Étapes" variant="subtitle" />
             {recipe.steps.map((step, index) => <AtomText key={index} text={`${index + 1}. ${step}`} />)}
         </>
