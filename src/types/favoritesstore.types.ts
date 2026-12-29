@@ -8,6 +8,7 @@ type FavoritesState = {
 type FavoritesActions = {
     toggleFavorite: (id: Recipe["id"]) => void
     removeFavorite: (id: Recipe["id"]) => void
+    deleteUserData: (userId: UserId) => void
 }
 
 export type {

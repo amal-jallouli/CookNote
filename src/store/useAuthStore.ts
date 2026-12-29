@@ -60,6 +60,12 @@ const useAuthStore = create<AuthState & AuthActions>()(
                 }
             },
             logout: () => set({ currentUserId: null, status: "idle", error: "" }),
+            deleteAccount: () => set((state) => ({
+                accounts: state.accounts.filter((account) => account.id !== state.currentUserId),
+                currentUserId: null,
+                status: "idle",
+                error: "",
+            })),
             clearError: () => set({ status: "idle", error: "" }),
         }),
         {

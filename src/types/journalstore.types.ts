@@ -7,6 +7,7 @@ type JournalState = {
 
 type JournalActions = {
     addEntry: (input: JournalEntryInput) => void
+    deleteUserData: (userId: UserId) => void
 }
 
 export type {

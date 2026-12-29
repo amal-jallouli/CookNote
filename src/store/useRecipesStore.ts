@@ -7,6 +7,7 @@ import { useAuthStore, useCurrentUserId } from "@/store/useAuthStore"
 import type { Recipe } from "@/types/recipe.types"
 import type { RecipeDetail, RecipesActions, RecipesState, RequestState } from "@/types/recipesstore.types"
 import { createId } from "@/utils/createId"
+import { removeUser } from "@/utils/removeUser"
 
 const idle: RequestState = { status: "idle", error: "" }
 const loading: RequestState = { status: "loading", error: "" }
@@ -134,6 +135,9 @@ const useRecipesStore = create<RecipesState & RecipesActions>()(
                     recipeRepository.setSimulateErrors(enabled)
                     set({ simulateErrors: enabled })
                 },
+                deleteUserData: (userId) => set((state) => ({
+                    personalRecipes: removeUser(state.personalRecipes, userId),
+                })),
             }
         },
         {

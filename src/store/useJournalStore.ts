@@ -5,6 +5,7 @@ import { useAuthStore, useCurrentUserId } from "@/store/useAuthStore"
 import type { JournalEntry } from "@/types/journal.types"
 import type { JournalActions, JournalState } from "@/types/journalstore.types"
 import { createId } from "@/utils/createId"
+import { removeUser } from "@/utils/removeUser"
 
 const noEntries: JournalEntry[] = []
 
@@ -24,6 +25,9 @@ const useJournalStore = create<JournalState & JournalActions>()(
                     },
                 }))
             },
+            deleteUserData: (userId) => set((state) => ({
+                entries: removeUser(state.entries, userId),
+            })),
         }),
         {
             name: "journal",
