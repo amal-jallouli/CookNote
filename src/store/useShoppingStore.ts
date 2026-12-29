@@ -7,6 +7,7 @@ import type { ShoppingItem } from "@/types/shopping.types"
 import type { ShoppingActions, ShoppingCounter, ShoppingState } from "@/types/shoppingstore.types"
 import { createId } from "@/utils/createId"
 import { mergeShoppingItems } from "@/utils/mergeShoppingItems"
+import { removeUser } from "@/utils/removeUser"
 import { scaleQuantity } from "@/utils/scaleQuantity"
 
 const noItems: ShoppingItem[] = []
@@ -43,6 +44,9 @@ const useShoppingStore = create<ShoppingState & ShoppingActions>()(
                 ))),
                 removeChecked: () => updateItems((items) => items.filter((item) => !item.checked)),
                 clearAll: () => updateItems(() => []),
+                deleteUserData: (userId) => set((state) => ({
+                    items: removeUser(state.items, userId),
+                })),
             }
         },
         {

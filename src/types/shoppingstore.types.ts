@@ -11,6 +11,7 @@ type ShoppingActions = {
     toggleItem: (id: ShoppingItem["id"]) => void
     removeChecked: () => void
     clearAll: () => void
+    deleteUserData: (userId: UserId) => void
 }
 
 type ShoppingCounter = {

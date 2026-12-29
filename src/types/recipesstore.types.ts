@@ -37,6 +37,7 @@ type RecipesActions = {
     updateRecipe: (id: Recipe["id"], input: RecipeInput) => void
     deleteRecipe: (id: Recipe["id"]) => void
     setSimulateErrors: (enabled: boolean) => void
+    deleteUserData: (userId: UserId) => void
 }
 
 export type {

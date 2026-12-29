@@ -5,6 +5,7 @@ import { themes, type ThemeName } from "@/theme"
 import type { ThemeContextValue, ThemeProviderProps } from "@/types/themecontext.types"
 import type { UserId } from "@/types/user.types"
 import { isRecord } from "@/utils/guards"
+import { removeUser } from "@/utils/removeUser"
 
 const THEME_KEY = "themes"
 
@@ -41,6 +42,12 @@ function ThemeProvider(props: ThemeProviderProps) {
                 ...userThemes,
                 [userId]: theme === "light" ? "dark" : "light",
             }
+            setUserThemes(nextThemes)
+            storage.set(THEME_KEY, JSON.stringify(nextThemes))
+        },
+        resetTheme: () => {
+            if (userId === null) return
+            const nextThemes = removeUser(userThemes, userId)
             setUserThemes(nextThemes)
             storage.set(THEME_KEY, JSON.stringify(nextThemes))
         },

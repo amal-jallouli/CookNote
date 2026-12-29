@@ -4,6 +4,7 @@ import { zustandStorage } from "@/store/storage"
 import { useAuthStore, useCurrentUserId } from "@/store/useAuthStore"
 import type { FavoritesActions, FavoritesState } from "@/types/favoritesstore.types"
 import type { Recipe } from "@/types/recipe.types"
+import { removeUser } from "@/utils/removeUser"
 
 const noFavorites: Recipe["id"][] = []
 
@@ -27,6 +28,9 @@ const useFavoritesStore = create<FavoritesState & FavoritesActions>()(
                     ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id]
                 )),
                 removeFavorite: (id) => updateFavorites((ids) => ids.filter((item) => item !== id)),
+                deleteUserData: (userId) => set((state) => ({
+                    favorites: removeUser(state.favorites, userId),
+                })),
             }
         },
         {

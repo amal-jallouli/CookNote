@@ -5,6 +5,8 @@ type ThemeContextValue = {
     theme: ThemeName
     colors: Colors
     toggleTheme: () => void
+    // Efface le theme de l'utilisateur connecte
+    resetTheme: () => void
 }
 
 type ThemeProviderProps = {
