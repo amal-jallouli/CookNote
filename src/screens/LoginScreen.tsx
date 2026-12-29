@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useShallow } from "zustand/react/shallow"
 import AtomButton from "@/components/atoms/AtomButton"
 import AtomText from "@/components/atoms/AtomText"
+import MoleculeAuthLink from "@/components/molecules/MoleculeAuthLink"
 import MoleculeInput from "@/components/molecules/MoleculeInput"
 import AppLayout from "@/components/templates/AppLayout"
 import type { AuthStackScreenProps } from "@/navigation/types"
@@ -26,7 +27,6 @@ function LoginScreen(props: AuthStackScreenProps<"Login">) {
         email: { value: "", error: "" },
         password: { value: "", error: "" },
     })
-    const [showPassword, setShowPassword] = useState(false)
 
     const onChangeField = (field: keyof LoginState, value: string) => {
         setState((current) => ({ ...current, [field]: { value, error: "" } }))
@@ -63,17 +63,16 @@ function LoginScreen(props: AuthStackScreenProps<"Login">) {
             value={state.password.value}
             onChangeText={(value) => onChangeField("password", value)}
             error={state.password.error}
-            secureTextEntry={!showPassword}
+            secureTextEntry
             autoCapitalize="none"
-        />
-        <AtomButton
-            type="secondary"
-            text={showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-            onPress={() => setShowPassword((current) => !current)}
         />
         <AtomText text={error} color="danger" position="center" />
         <AtomButton text="Se connecter" onPress={onSubmit} loading={status === "loading"} />
-        <AtomButton type="secondary" text="Créer un compte" onPress={onRegister} />
+        <MoleculeAuthLink
+            question="Pas encore de compte ?"
+            linkText="Créer un compte"
+            onPress={onRegister}
+        />
     </AppLayout>
 }
 
