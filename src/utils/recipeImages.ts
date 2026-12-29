@@ -4,7 +4,7 @@ import type { ImageSourcePropType } from "react-native"
 // pas de chemin calcule, d'ou cette table de correspondance.
 const catalogueImages: Record<string, ImageSourcePropType> = {
     "pates-thon.jpg": require("../../assets/images/recipes/pates-thon.jpg"),
-    "omelette-champignons.jpg": require("../../assets/images/recipes/omelette-champignons.jpg"),
+    "omelette.jpg": require("../../assets/images/recipes/omelette.jpg"),
     "riz-legumes.jpg": require("../../assets/images/recipes/riz-legumes.jpg"),
     "couscous-poulet.jpg": require("../../assets/images/recipes/couscous-poulet.jpg"),
     "lasagnes.jpg": require("../../assets/images/recipes/lasagnes.jpg"),
@@ -20,7 +20,7 @@ const catalogueImages: Record<string, ImageSourcePropType> = {
     "mousse-chocolat.jpg": require("../../assets/images/recipes/mousse-chocolat.jpg"),
     "gateau-yaourt.jpg": require("../../assets/images/recipes/gateau-yaourt.jpg"),
     "tarte-pommes.jpg": require("../../assets/images/recipes/tarte-pommes.jpg"),
-    "porridge-banane.jpg": require("../../assets/images/recipes/porridge-banane.jpg"),
+    "porridge.jpg": require("../../assets/images/recipes/porridge.jpg"),
     "pancakes.jpg": require("../../assets/images/recipes/pancakes.jpg"),
     "pain-perdu.jpg": require("../../assets/images/recipes/pain-perdu.jpg"),
     "shakshuka.jpg": require("../../assets/images/recipes/shakshuka.jpg"),
