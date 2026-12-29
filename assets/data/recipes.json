@@ -44,7 +44,7 @@
     {
         "id": "r-002",
         "title": "Omelette aux champignons",
-        "category": "plat",
+        "category": "petit-dejeuner",
         "difficulty": "facile",
         "durationMin": 15,
         "servings": 2,
@@ -844,7 +844,7 @@
     {
         "id": "r-021",
         "title": "Shakshuka",
-        "category": "petit-dejeuner",
+        "category": "plat",
         "difficulty": "moyen",
         "durationMin": 30,
         "servings": 2,
