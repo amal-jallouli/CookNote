@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet } from "react-native"
+import { Image, Pressable, StyleSheet } from "react-native"
 import AtomText from "@/components/atoms/AtomText"
 import { spacing } from "@/theme"
 import { useTheme } from "@/theme/ThemeContext"
 import type { MoleculeCategoryCardProps } from "@/types/moleculecategorycard.types"
-import { categoryIcons, categoryLabels } from "@/utils/labels"
+import { categoryImages } from "@/utils/categoryImages"
+import { categoryLabels } from "@/utils/labels"
 
 function MoleculeCategoryCard(props: MoleculeCategoryCardProps) {
     const { category, onPress } = props
@@ -22,7 +23,7 @@ function MoleculeCategoryCard(props: MoleculeCategoryCardProps) {
             },
         ]}
     >
-        <AtomText text={categoryIcons[category]} style={styles.icon} />
+        <Image source={categoryImages[category]} style={styles.image} resizeMode="cover" />
         <AtomText text={categoryLabels[category]} position="center" />
     </Pressable>
 }
@@ -32,16 +33,15 @@ const styles = StyleSheet.create({
         flex: 1,
         // Une carte seule sur la derniere ligne garde la meme largeur
         maxWidth: "50%",
-        minHeight: 96,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: spacing.xs,
+        overflow: "hidden",
+        gap: spacing.sm,
+        paddingBottom: spacing.sm,
         borderWidth: 1,
         borderRadius: 12,
     },
-    icon: {
-        fontSize: 32,
-        lineHeight: 40,
+    image: {
+        width: "100%",
+        height: 96,
     },
 })
 
