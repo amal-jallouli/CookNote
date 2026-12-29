@@ -88,13 +88,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-    }
-    signingConfigs {
-        debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+        externalNativeBuild {
+            cmake {
+                // react-native-quick-base64 utilise une fonction obsolete de React Native 0.89 :
+                // l'avertissement ne doit pas bloquer la compilation
+                cppFlags "-Wno-error=deprecated-declarations"
+            }
         }
     }
     buildTypes {
