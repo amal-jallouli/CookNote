@@ -56,9 +56,19 @@
                 "unit": "pièce"
             },
             {
-                "name": "Champignons",
-                "quantity": 150,
-                "unit": "g"
+                "name": "Poivrons",
+                "quantity": 1,
+                "unit": "pièce"
+            },
+            {
+                "name": "Oignon",
+                "quantity": 1,
+                "unit": "pièce"
+            },
+            {
+                "name": "Persil",
+                "quantity": 2,
+                "unit": "c. à soupe"
             },
             {
                 "name": "Beurre",
@@ -72,10 +82,10 @@
             }
         ],
         "steps": [
-            "Laver et émincer les champignons.",
-            "Les faire dorer dans le beurre.",
-            "Battre les œufs avec le lait et une pincée de sel.",
-            "Verser sur les champignons et cuire à feu doux."
+            "Couper le poivron et l'oignon en petits dés.",
+            "Les faire revenir dans le beurre.",
+            "Battre les œufs avec le lait, le persil haché et une pincée de sel.",
+            "Verser sur les légumes et cuire à feu doux, puis plier l'omelette en deux."
         ]
     },
     {
@@ -93,6 +103,11 @@
                 "unit": "g"
             },
             {
+                "name": "Viande hachée",
+                "quantity": 150,
+                "unit": "g"
+            },
+            {
                 "name": "Carottes",
                 "quantity": 2,
                 "unit": "pièce"
@@ -103,8 +118,13 @@
                 "unit": "g"
             },
             {
-                "name": "Œufs",
-                "quantity": 2,
+                "name": "Maïs",
+                "quantity": 80,
+                "unit": "g"
+            },
+            {
+                "name": "Oignon",
+                "quantity": 1,
                 "unit": "pièce"
             },
             {
@@ -115,8 +135,8 @@
         ],
         "steps": [
             "Cuire le riz puis le laisser refroidir.",
-            "Faire sauter les carottes en petits dés et les petits pois.",
-            "Ajouter les œufs battus et remuer.",
+            "Faire dorer la viande hachée avec l'oignon émincé.",
+            "Ajouter les carottes en petits dés, les petits pois et le maïs, puis faire sauter le tout.",
             "Ajouter le riz et la sauce soja, mélanger 3 minutes."
         ]
     },
@@ -742,20 +762,26 @@
                 "unit": "ml"
             },
             {
-                "name": "Banane",
-                "quantity": 1,
-                "unit": "pièce"
+                "name": "Chocolat noir",
+                "quantity": 30,
+                "unit": "g"
             },
             {
-                "name": "Miel",
+                "name": "Beurre de cacahuète",
                 "quantity": 1,
-                "unit": "c. à café"
+                "unit": "c. à soupe"
+            },
+            {
+                "name": "Cacahuètes",
+                "quantity": 15,
+                "unit": "g"
             }
         ],
         "steps": [
             "Chauffer le lait avec les flocons d'avoine.",
             "Remuer 5 minutes à feu doux.",
-            "Ajouter la banane en rondelles et le miel."
+            "Ajouter les deux tiers du chocolat et mélanger jusqu'à ce qu'il fonde.",
+            "Napper du reste de chocolat fondu et de beurre de cacahuète, puis parsemer de cacahuètes concassées."
         ]
     },
     {
