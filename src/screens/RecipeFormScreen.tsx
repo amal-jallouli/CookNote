@@ -34,6 +34,11 @@ function RecipeFormScreen(props: MyRecipesStackScreenProps<"RecipeForm">) {
     const updateRecipe = useRecipesStore((state) => state.updateRecipe)
     const [state, setState] = useState<RecipeFormState>(() => createFormState(recipe))
     const { photoUri, photoError, chooseFromGallery } = usePhoto(recipe?.image ?? "", route.params?.photoPath)
+    const [isSubmitted, setIsSubmitted] = useState(false)
+    // La photo est obligatoire : le message disparait des qu'une photo est ajoutee
+    const missingPhotoError = isSubmitted && photoUri === ""
+        ? "Prenez une photo ou choisissez-en une dans la galerie"
+        : ""
 
     const onChangeIngredient = (key: number, changes: Partial<IngredientField>) => {
         setState((current) => ({
@@ -55,7 +60,8 @@ function RecipeFormScreen(props: MyRecipesStackScreenProps<"RecipeForm">) {
     const onSubmit = () => {
         const validatedState = validateForm(state)
         setState(validatedState)
-        if (!isFormValid(validatedState)) return
+        setIsSubmitted(true)
+        if (!isFormValid(validatedState) || photoUri === "") return
 
         const input = toRecipeInput(validatedState, photoUri)
         if (id === undefined) {
@@ -148,11 +154,11 @@ function RecipeFormScreen(props: MyRecipesStackScreenProps<"RecipeForm">) {
 
         <MoleculePhotoField
             photoUri={photoUri}
-            error={photoError}
+            error={photoError || missingPhotoError}
             onCamera={() => navigation.navigate("Camera", { target: "RecipeForm" })}
             onGallery={chooseFromGallery}
         />
-        {!isFormValid(state) && <AtomText
+        {(!isFormValid(state) || missingPhotoError !== "") && <AtomText
             text="Corrigez les champs en rouge avant d'enregistrer"
             color="danger"
             position="center"
